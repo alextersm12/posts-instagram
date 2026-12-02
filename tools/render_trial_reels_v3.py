@@ -47,12 +47,17 @@ SAY = {
     "t3-line": "Cuando todo es urgente… nada lo es.",
     "t3-turn": "No necesitas hacer más. Necesitas elegir.",
     "t3-list": "Entender, priorizar, decidir. Escribe todo lo pendiente. Quédate con tres: lo que da dinero o libera tiempo. Y lo demás, a la semana que viene.",
+    "t4a": "¿Cuándo fue la última vez que subiste tus precios?",
+    "t4-line": "La materia prima sube. La luz sube. Y tu precio, igual que siempre.",
+    "t4-turn": "Si no revisas tú el precio, lo revisan tus costes.",
+    "t4-list": "Haz esto. Uno: calcula lo que te cuesta hoy cada producto. Dos: compáralo con lo que cobras. Tres: si no te deja margen, cambia el precio o cambia el producto.",
+    "t4-ctaC": "¿Cuánto hace que no tocas tus precios? Coméntame «precio».",
     "t3-cta": "¿Cuál es tu prioridad número uno esta semana? Escríbeme «orden» por privado.",
 }
 # variantes de cierre: rid -> (gancho, clave del cierre). "C" = comentar en vez de privado
-ALIAS = {"t1gc": ("t1g", "t1-ctaC"), "t1dc": ("t1d", "t1-ctaC")}
-KW = {"t1": "TIEMPO", "t2": "MARGEN", "t3": "ORDEN"}
-HI = {"vacaciones", "decide", "otro", "trabajas", "españa", "horas", "así", "va", "semana", "malo", "abre", "tú", "perder", "limpio", "venta", "lunes", "primero", "pare", "libre", "tampoco", "todo", "tiempo", "orden", "uno", "dos", "tres", "soltarías",
+ALIAS = {"t1gc": ("t1g", "t1-ctaC"), "t1dc": ("t1d", "t1-ctaC"), "t4ac": ("t4a", "t4-ctaC")}
+KW = {"t1": "TIEMPO", "t2": "MARGEN", "t3": "ORDEN", "t4": "PRECIO"}
+HI = {"precios", "precio", "sube.", "sube", "siempre", "costes", "cobras", "producto", "última", "margen", "vacaciones", "decide", "otro", "trabajas", "españa", "horas", "así", "va", "semana", "malo", "abre", "tú", "perder", "limpio", "venta", "lunes", "primero", "pare", "libre", "tampoco", "todo", "tiempo", "orden", "uno", "dos", "tres", "soltarías",
       "vendes", "mismo", "ganar", "horas", "costes", "descuentos", "entra", "queda", "margen", "cliente",
       "descuento", "más", "urgente", "nada", "elegir", "avanzar", "pendiente", "dinero", "decidir",
       "priorizar", "entender", "prioridad", "persona", "proceso", "ti", "pagos", "quejas", "presupuestos"}
@@ -137,7 +142,8 @@ def build(rid):
 
 BIG = {"t1": {"a": "?", "b": "TÚ", "c": "?", "d": "TÚ", "e": "15", "f": "HORAS", "g": "?", "line": "TODO", "turn": "ORDEN", "list": "1·2·3", "cta": "TIEMPO"},
        "t2": {"a": "?", "b": "+€", "c": "€", "d": "€", "line": "MÁS", "turn": "MARGEN", "list": "1·2·3", "cta": "MARGEN"},
-       "t3": {"a": "?", "b": "TODO", "c": "9:00", "d": "?", "line": "URGENTE", "turn": "ELEGIR", "list": "1·2·3", "cta": "ORDEN"}}
+       "t3": {"a": "?", "b": "TODO", "c": "9:00", "d": "?", "line": "URGENTE", "turn": "ELEGIR", "list": "1·2·3", "cta": "ORDEN"},
+       "t4": {"a": "€?", "line": "SUBE", "turn": "COSTES", "list": "1·2·3", "cta": "PRECIO"}}
 
 
 HTML = r"""<html><head><style>

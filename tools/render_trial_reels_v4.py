@@ -42,7 +42,8 @@ const STY={hook:{fg:'#fff',tb:'#1F4BFF',tc:'#fff'},line:{fg:'#fff',tb:'#1F4BFF',
  turn:{fg:'#fff',tb:'#fff',tc:'#1236C9'},list:{fg:'#0A0A0A',tb:'#1F4BFF',tc:'#fff'},cta:{fg:'#fff',tb:'#1F4BFF',tc:'#fff'}};
 const ICON={t1:'<circle cx="100" cy="100" r="80"/><path d="M100 50 V100 L135 120"/>',
  t2:'<path d="M140 55 A60 60 0 1 0 140 145"/><path d="M45 88 H120 M45 112 H120"/>',
- t3:'<path d="M40 50 H160 M40 100 H160 M40 150 H160"/><path d="M20 50 h0 M20 100 h0 M20 150 h0"/>'};
+ t3:'<path d="M40 50 H160 M40 100 H160 M40 150 H160"/><path d="M20 50 h0 M20 100 h0 M20 150 h0"/>',
+ t4:'<path d="M100 20 L175 95 L105 165 L30 90 L30 20 Z"/><circle cx="62" cy="52" r="10"/>'};
 function world(sc,t,lt,dur){
  const grid=(c,o)=>`<div style="position:absolute;left:-600px;right:-600px;top:1300px;height:1300px;transform:perspective(700px) rotateX(72deg);transform-origin:top;background-image:linear-gradient(${c} 2px,transparent 2px),linear-gradient(90deg,${c} 2px,transparent 2px);background-size:120px 120px;background-position:0 ${(t*60)%120}px;opacity:${o};-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 60%,transparent)"></div>`;
  const glass=(x,y,w,h,r,extra)=>`<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${r}px;background:linear-gradient(135deg,#ffffff1f,#ffffff08);border:2px solid #ffffff26;box-shadow:0 30px 80px #00000066,inset 0 1px 0 #ffffff33">${extra||''}</div>`;
@@ -55,7 +56,7 @@ function world(sc,t,lt,dur){
    h+=`<div style="position:absolute;left:${x}px;top:${y}px;width:${s}px;height:${s}px;border-radius:50%;background:radial-gradient(#8fb0ff55,transparent 70%);opacity:${.3+.4*rnd(i+7)}"></div>`}
   return h+grid('#3d63ff40',1)}
  if(sc=='line'){ // grafito con paneles de cristal y una línea de gráfico que baja
-  let pts='';for(let i=0;i<=12;i++){const x=130+i*68,y=1250+i*24+Math.sin(i*1.3)*60;pts+=`${i?'L':'M'}${x} ${y.toFixed(0)} `}
+  let pts='';for(let i=0;i<=12;i++){const x=130+i*68,y=(TOPIC=='t4'?1540-i*24:1250+i*24)+Math.sin(i*1.3)*60;pts+=`${i?'L':'M'}${x} ${y.toFixed(0)} `}
   const dl=2000*(1-oc(cl(lt/1.6)));
   return `<div class="bg" style="background:radial-gradient(1100px 900px at 30% 20%,#232838,#0E1016 75%)"></div>`+
   `<div class="bg" style="background:radial-gradient(700px 700px at ${800+60*Math.sin(t*.5)}px 1500px,#1F4BFF40,transparent 70%)"></div>`+
