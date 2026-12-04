@@ -57,12 +57,17 @@ SAY = {
     "t5-turn": "Así que he hecho un puto manual. Sin rollos.",
     "t5-list": "62 fichas. Finanzas, ventas, equipo y estrategia. Con ejemplos y calculadoras. Y las 12 clave, gratis.",
     "t5-ctaC": "¿Las quieres? Comenta «fichas» y te las mando.",
+    "t6a": "¿Cuánto dinero tienes ahora mismo en facturas sin cobrar?",
+    "t6-line": "Vendiste. Trabajaste. Y el dinero sigue en la cuenta de otro.",
+    "t6-turn": "Facturar no es cobrar.",
+    "t6-list": "Pon fecha a cada cobro. Y llama el primer día que se retrase.",
+    "t6-ctaC": "¿Cuántas tienes pendientes? Coméntame «cobros».",
     "t3-cta": "¿Cuál es tu prioridad número uno esta semana? Escríbeme «orden» por privado.",
 }
 # variantes de cierre: rid -> (gancho, clave del cierre). "C" = comentar en vez de privado
-ALIAS = {"t1gc": ("t1g", "t1-ctaC"), "t1dc": ("t1d", "t1-ctaC"), "t4ac": ("t4a", "t4-ctaC"), "t5ac": ("t5a", "t5-ctaC")}
-KW = {"t1": "TIEMPO", "t2": "MARGEN", "t3": "ORDEN", "t4": "PRECIO", "t5": "FICHAS"}
-HI = {"puto", "ojo.", "burro", "dinero.", "manual.", "rollos.", "gratis.", "62", "12", "fichas", "calculadoras.", "precios", "precio", "sube.", "sube", "siempre", "costes", "cobras", "producto", "última", "margen", "vacaciones", "decide", "otro", "trabajas", "españa", "horas", "así", "va", "semana", "malo", "abre", "tú", "perder", "limpio", "venta", "lunes", "primero", "pare", "libre", "tampoco", "todo", "tiempo", "orden", "uno", "dos", "tres", "soltarías",
+ALIAS = {"t1gc": ("t1g", "t1-ctaC"), "t1dc": ("t1d", "t1-ctaC"), "t4ac": ("t4a", "t4-ctaC"), "t5ac": ("t5a", "t5-ctaC"), "t6ac": ("t6a", "t6-ctaC")}
+KW = {"t1": "TIEMPO", "t2": "MARGEN", "t3": "ORDEN", "t4": "PRECIO", "t5": "FICHAS", "t6": "COBROS"}
+HI = {"facturas", "cobrar?", "cobrar.", "otro.", "fecha", "cobro.", "llama", "primer", "pendientes?", "facturar", "puto", "ojo.", "burro", "dinero.", "manual.", "rollos.", "gratis.", "62", "12", "fichas", "calculadoras.", "precios", "precio", "sube.", "sube", "siempre", "costes", "cobras", "producto", "última", "margen", "vacaciones", "decide", "otro", "trabajas", "españa", "horas", "así", "va", "semana", "malo", "abre", "tú", "perder", "limpio", "venta", "lunes", "primero", "pare", "libre", "tampoco", "todo", "tiempo", "orden", "uno", "dos", "tres", "soltarías",
       "vendes", "mismo", "ganar", "horas", "costes", "descuentos", "entra", "queda", "margen", "cliente",
       "descuento", "más", "urgente", "nada", "elegir", "avanzar", "pendiente", "dinero", "decidir",
       "priorizar", "entender", "prioridad", "persona", "proceso", "ti", "pagos", "quejas", "presupuestos"}
@@ -149,7 +154,8 @@ BIG = {"t1": {"a": "?", "b": "TÚ", "c": "?", "d": "TÚ", "e": "15", "f": "HORAS
        "t2": {"a": "?", "b": "+€", "c": "€", "d": "€", "line": "MÁS", "turn": "MARGEN", "list": "1·2·3", "cta": "MARGEN"},
        "t3": {"a": "?", "b": "TODO", "c": "9:00", "d": "?", "line": "URGENTE", "turn": "ELEGIR", "list": "1·2·3", "cta": "ORDEN"},
        "t4": {"a": "€?", "line": "SUBE", "turn": "COSTES", "list": "1·2·3", "cta": "PRECIO"},
-       "t5": {"a": "OJO", "line": "€?", "turn": "MANUAL", "list": "62", "cta": "GRATIS"}}
+       "t5": {"a": "OJO", "line": "€?", "turn": "MANUAL", "list": "62", "cta": "GRATIS"},
+       "t6": {"a": "€?", "line": "COBRO", "turn": "≠", "list": "1·2", "cta": "COBROS"}}
 
 
 HTML = r"""<html><head><style>

@@ -44,6 +44,7 @@ const ICON={t1:'<circle cx="100" cy="100" r="80"/><path d="M100 50 V100 L135 120
  t2:'<path d="M140 55 A60 60 0 1 0 140 145"/><path d="M45 88 H120 M45 112 H120"/>',
  t3:'<path d="M40 50 H160 M40 100 H160 M40 150 H160"/><path d="M20 50 h0 M20 100 h0 M20 150 h0"/>',
  t5:'<path d="M50 30 H140 A10 10 0 0 1 150 40 V170 H60 A10 10 0 0 1 50 160 Z"/><path d="M75 70 H125 M75 100 H125 M75 130 H105"/>',
+ t6:'<rect x="30" y="40" width="140" height="120" rx="10"/><path d="M30 80 H170 M60 120 H100"/>',
  t4:'<path d="M100 20 L175 95 L105 165 L30 90 L30 20 Z"/><circle cx="62" cy="52" r="10"/>'};
 function world(sc,t,lt,dur){
  const grid=(c,o)=>`<div style="position:absolute;left:-600px;right:-600px;top:1300px;height:1300px;transform:perspective(700px) rotateX(72deg);transform-origin:top;background-image:linear-gradient(${c} 2px,transparent 2px),linear-gradient(90deg,${c} 2px,transparent 2px);background-size:120px 120px;background-position:0 ${(t*60)%120}px;opacity:${o};-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 60%,transparent)"></div>`;
