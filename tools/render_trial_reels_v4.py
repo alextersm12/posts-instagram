@@ -38,7 +38,8 @@ function rnd(i){const x=Math.sin(i*12.9898+78.233)*43758.5453;return x-Math.floo
 const SS=[];C.forEach((c,i)=>{if(!i||C[i-1].sc!=c.sc)SS.push({t:c.t,sc:c.sc})});SS.push({t:VEND,sc:'cta'});
 const SC_END=k=>k+1<SS.length?SS[k+1].t:TOTAL;
 // estilo de cada escena: fondo, color de texto, etiqueta de palabra clave
-const STY={hook:{fg:'#fff',tb:'#1F4BFF',tc:'#fff'},line:{fg:'#fff',tb:'#1F4BFF',tc:'#fff'},
+const RAW=TOPIC=='t5', RED='#FF3B1F';
+const STY=RAW?{hook:{fg:'#fff',tb:RED,tc:'#fff'},line:{fg:'#0A0A0A',tb:'#0A0A0A',tc:'#fff'},turn:{fg:'#0A0A0A',tb:RED,tc:'#fff'},list:{fg:'#fff',tb:'#fff',tc:'#0A0A0A'},cta:{fg:'#fff',tb:RED,tc:'#fff'}}:{hook:{fg:'#fff',tb:'#1F4BFF',tc:'#fff'},line:{fg:'#fff',tb:'#1F4BFF',tc:'#fff'},
  turn:{fg:'#fff',tb:'#fff',tc:'#1236C9'},list:{fg:'#0A0A0A',tb:'#1F4BFF',tc:'#fff'},cta:{fg:'#fff',tb:'#1F4BFF',tc:'#fff'}};
 const ICON={t1:'<circle cx="100" cy="100" r="80"/><path d="M100 50 V100 L135 120"/>',
  t2:'<path d="M140 55 A60 60 0 1 0 140 145"/><path d="M45 88 H120 M45 112 H120"/>',
@@ -46,7 +47,17 @@ const ICON={t1:'<circle cx="100" cy="100" r="80"/><path d="M100 50 V100 L135 120
  t5:'<path d="M50 30 H140 A10 10 0 0 1 150 40 V170 H60 A10 10 0 0 1 50 160 Z"/><path d="M75 70 H125 M75 100 H125 M75 130 H105"/>',
  t6:'<rect x="30" y="40" width="140" height="120" rx="10"/><path d="M30 80 H170 M60 120 H100"/>',
  t4:'<path d="M100 20 L175 95 L105 165 L30 90 L30 20 Z"/><circle cx="62" cy="52" r="10"/>'};
+function worldRaw(sc,t,lt,dur){ // estilo crudo: cortes secos, papel, rojo y negro, palabra gigante en contorno
+ const big=(w,c,o)=>`<div style="position:absolute;left:-200px;right:-200px;top:${700+40*Math.sin(t*.7)}px;text-align:center;font-size:520px;font-weight:900;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:4px ${c};opacity:${o};transform:rotate(-8deg) translateX(${(t*40)%200-100}px)">${w}</div>`;
+ const tape=(y,r,c)=>`<div style="position:absolute;left:-100px;right:-100px;top:${y}px;height:90px;background:${c};transform:rotate(${r}deg);opacity:.9"></div>`;
+ if(sc=='hook')return `<div class="bg" style="background:#0A0A0A"></div>`+big('OJO','#ffffff',.12)+tape(1500,-4,RED);
+ if(sc=='line')return `<div class="bg" style="background:${RED}"></div>`+big('€?','#0A0A0A',.18);
+ if(sc=='turn')return `<div class="bg" style="background:#F2EFE8"></div>`+big('MANUAL','#0A0A0A',.10)+tape(300,3,'#0A0A0A');
+ if(sc=='list'){const n=Math.min(62,Math.floor(oc(cl(lt/1.2))*62));
+  return `<div class="bg" style="background:#0A0A0A"></div><div style="position:absolute;left:0;right:0;top:1060px;text-align:center;font-size:420px;font-weight:900;color:${RED};letter-spacing:-.04em">${n}</div><div style="position:absolute;left:0;right:0;top:1480px;text-align:center;font-size:60px;font-weight:800;color:#fff;letter-spacing:.3em">FICHAS</div>`}
+ return `<div class="bg" style="background:radial-gradient(900px 900px at 50% 40%,${RED}55,transparent 70%),#0A0A0A"></div>`+tape(1650,-3,RED);}
 function world(sc,t,lt,dur){
+ if(RAW)return worldRaw(sc,t,lt,dur);
  const grid=(c,o)=>`<div style="position:absolute;left:-600px;right:-600px;top:1300px;height:1300px;transform:perspective(700px) rotateX(72deg);transform-origin:top;background-image:linear-gradient(${c} 2px,transparent 2px),linear-gradient(90deg,${c} 2px,transparent 2px);background-size:120px 120px;background-position:0 ${(t*60)%120}px;opacity:${o};-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 60%,transparent)"></div>`;
  const glass=(x,y,w,h,r,extra)=>`<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${r}px;background:linear-gradient(135deg,#ffffff1f,#ffffff08);border:2px solid #ffffff26;box-shadow:0 30px 80px #00000066,inset 0 1px 0 #ffffff33">${extra||''}</div>`;
  if(sc=='hook'){ // noche azul marino con luces suaves, bokeh y suelo en rejilla
@@ -89,7 +100,7 @@ function render(t){
  let k=0;while(k+1<SS.length&&t>=SS[k+1].t)k++;
  const sc=SS[k].sc, lt=t-SS[k].t, dur=SC_END(k)-SS[k].t, S=STY[sc];
  // transición: zoom-blur + destello al entrar en escena (no en la primera)
- const tr=k?1-oc(cl(lt/.32)):0;
+ const tr=RAW?0:(k?1-oc(cl(lt/.32)):0);
  const W=document.getElementById('world');
  W.innerHTML=world(sc,t,lt,dur);
  W.style.transform=`scale(${1+.25*tr}) rotate(${tr*4}deg)`; W.style.filter=tr>0.01?`blur(${tr*14}px)`:'';
@@ -115,16 +126,16 @@ function render(t){
   const ct=t-VEND, m=d=>ob(cl((ct-d)/.35));
   h=`<div style="position:absolute;left:0;right:0;top:520px;text-align:center;font-weight:900;letter-spacing:-.03em;text-shadow:0 12px 40px #0000004d">`+
   `<div style="font-size:110px;transform:scale(${m(0)})">${MODE=='c'?'Comenta':'Escríbeme'}</div>`+
-  `<div style="display:inline-block;margin:24px 0;font-size:170px;padding:0 .25em .06em;border-radius:.16em;background:linear-gradient(135deg,#ffffff2e,#ffffff0d);border:3px solid #5B7BFF;box-shadow:0 0 60px #1F4BFF99;color:#fff;transform:rotate(-2deg) scale(${m(.15)*(1+.04*Math.sin(ct*8))})">${KW}</div>`+
+  `<div style="display:inline-block;margin:24px 0;font-size:170px;padding:0 .25em .06em;border-radius:.16em;background:linear-gradient(135deg,#ffffff2e,#ffffff0d);border:3px solid ${RAW?RED:'#5B7BFF'};box-shadow:0 0 60px ${RAW?RED+'99':'#1F4BFF99'};color:#fff;transform:rotate(-2deg) scale(${m(.15)*(1+.04*Math.sin(ct*8))})">${KW}</div>`+
   `<div style="font-size:110px;transform:scale(${m(.3)})">${MODE=='c'?'aquí abajo':'por privado'}</div></div>`;
   const a=oc(cl((ct-.5)/.4)),bob=Math.sin(ct*6)*16;
   h+=`<svg width="140" height="260" style="position:absolute;left:470px;top:${1240+bob}px;opacity:${a}"><path d="M70 10 L70 230 M25 190 L70 240 L115 190" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
  }
  const cam=document.getElementById('cam');cam.innerHTML=h;
  const shk=k&&lt<.25?(1-lt/.25)*18:0; cam.style.transform=`translate(${shk*Math.sin(t*90)}px,${shk*Math.cos(t*70)}px)`;
- const dark=(sc=='list');
+ const dark=RAW?(sc=='line'||sc=='turn'):(sc=='list');
  document.getElementById('handle').style.color=dark?'#0A0A0A':'#fff';
- const pr=document.getElementById('prog');pr.style.width=(t/TOTAL*1080)+'px';pr.style.background=sc=='turn'?'#fff':'#1F4BFF';
+ const pr=document.getElementById('prog');pr.style.width=(t/TOTAL*1080)+'px';pr.style.background=RAW?(sc=='line'?'#0A0A0A':RED):(sc=='turn'?'#fff':'#1F4BFF');
 }
 </script></body></html>"""
 
